@@ -28,3 +28,4 @@
 **Real World Examples:**
 * [Creating CSV files with arbitrary data](Creating-CSV-files-with-arbitrary-data)
 * [Populating MySQL Schema with arbitrary test data](Programatically-populate-MySQL-Schema-with-arbitrary-test-data)
+* [Generating arbitrary JSON responses](CreateJsonObject)
