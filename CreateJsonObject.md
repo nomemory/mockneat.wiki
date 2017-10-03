@@ -2,6 +2,8 @@ The following example covers the generation of random JSON in a given format.
 
 By default MockNeat doesn't support `json` transformation at MockUnit interface level. The solution is to work with one of the existing libraries. 
 
+In our case we will work with [gson](https://github.com/google/gson). 
+
 Example:
 
 ```java
@@ -47,7 +49,8 @@ String json = mockNeat
 
 System.out.println(json);
 ```
-And the output: 
+
+Possible Output:
 
 ```json
 {
