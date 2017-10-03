@@ -1,4 +1,4 @@
-The following example covers the generation of random JSON in a given format.
+The following example covers the generation of random JSON in a given format. This might prove useful if you are planning to mock a REST API.
 
 By default MockNeat doesn't support `json` transformation at MockUnit interface level. The solution is to work with one of the existing libraries. 
 
@@ -44,7 +44,7 @@ String json = mockNeat
                                         .field("profileId", mockNeat.ints().range(100, 1000))
                                         .field("profileAdded", mockNeat.localDates().toUtilDate())
                                         .list(2))
-                     .map(gson::toJson) /* Transforms the UserProfile class into a 'pretty' json.
+                     .map(gson::toJson) /* Transforms the UserProfile class into a 'pretty' json. */
                      .val();
 
 System.out.println(json);
