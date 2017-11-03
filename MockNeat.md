@@ -46,6 +46,7 @@ The most important methods that can be accessed on the `MockNeat` object are:
 | [`months()`](#months) | `Months` | The `Months` class implements `MockUnitMonth`. It is used to generate month names. |
 | [`money()`](#money) | `Money` | The `Money` class implements `MockUnitString`. It used to generate random sums of money for a certain `Locale`. |
 | [`names()`](#names) | `Names` | The `Names` class implements  `MockUnitString`. It is used to generate random names. |
+| [`naughtyStrings()`](#naughtystrings) | `NaughtyStrings` | The `NaughtyStrings` class implements `MockUnitString`. It is used to generate naughty strings - strings that have a high probability of creating "problems" when used as user input. This module was implemented using: https://github.com/minimaxir/big-list-of-naughty-strings as a reference. | 
 | [`passwords()`](#passwords) | `Passwords` | The `Passwords` class implements `MockUnitString`. It is used to generate random passwords. |
 | [`probabilities()`](#probabilities) | `Probabilities` | The `Probabilities` class implements `MockUnit<T>`. It is used to generate arbitrary values based on probabilities. |
 | [`reflect()`](#reflect) | `Reflect` | The `Reflect` class implements `MockUnit<T>`. It is used to generate mock objects through reflection. |
@@ -992,6 +993,39 @@ Example for generating a full name that has a 90% chance to contain an "initial"
 String withInitial = mock.names().full(90).val();
 // Possible Output: Bryce I. Hibma
 ```
+
+### `naughtyStrings()` 
+
+This is used to generate naughty Strings - strings that have a high probability of creating "problems" when they are used as user input.
+
+There is a list of additional supported sub-methods:
+
+- `naughtyStrings().cveVulnerabilities()` ;
+- `naughtyStrings().emoji()` ;
+- `naughtyStrings().fileInclusions()` ;
+- `naughtyStrings().inconousStrings()` ;
+- `naughtyStrings().japaneseEmoji()` ;
+- `naughtyStrings().msdosSpecialFileNames()` ;
+- `naughtyStrings().numeric()` ;
+- `naughtyStrings().quotations()` ;
+- `naughtyStrings().regionalIndicators()` ;
+- `naughtyStrings().reservedKeyWords()` ;
+- `naughtyStrings().rightToLeftStrings()` ;
+- `naughtyStrings().rubyInjection()` ;
+- `naughtyStrings().scriptInjection()` ;
+- `naughtyStrings().serverCodeInjection()` ; 
+- `naughtyStrings().specialChars()` ;
+- `naughtyStrings().sqlInjection()` ;
+- `naughtyStrings().trickUnicode()` ;
+- `naughtyStrings().twoByteChars()` ;
+- `naughtyStrings().unicodeFont()` ;
+- `naughtyStrings().unicodeNumbers()` ;
+- `naughtyStrings().unicodeSubScriptSuperScript()` ;
+- `naughtyStrings().unicodeSymbols()` ;
+- `naughtyStrings().unicodeUpsideDown()` ;
+- `naughtyStrings().unwantedInterpolation()` ;
+- `naughtyStrings().xmlInjection()` ;
+- `naughtyStrings().zalgoText()` ;
 
 ### `probabilities()` 
 
