@@ -1257,6 +1257,13 @@ String str1 = mock.strings().size(15).val();
 // Possible Output: 6GFLyfFRXjgC6wZ
 ```
 
+Example to generate a random string with a variable-size between [1, 10]:
+```java
+String str2 = mock.strings().size(mock.ints().range(1,10)).val();
+```
+
+As you can see in the example above it's possible to generate random strings with random size. The only consideration is that the constructed `MockUnit` passed as the parameter for size should not generate negative numbers, otherwise the call will fail.
+
 Example to generate a `String` that only contains letters (no numbers or special characters) and it has a size of 5:
 
 ```java
