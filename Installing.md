@@ -34,7 +34,7 @@ Add the following line a dependency:
 ```
 dependencies {
       // something else
-     compile 'net.andreinc.mockneat:mockneat:0.1.2'
+     compile 'net.andreinc.mockneat:mockneat:0.1.3'
 }
 ```
 
@@ -56,7 +56,7 @@ pom.xml dependency:
     <dependency>
         <groupId>net.andreinc.mockneat</groupId>
         <artifactId>mockneat</artifactId>
-        <version>0.1.2</version>
+        <version>0.1.3</version>
     </dependency>
 </dependencies>
 ```
