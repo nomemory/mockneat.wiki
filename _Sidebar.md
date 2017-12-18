@@ -16,6 +16,7 @@
     * [MockUnit](MockUnit)
     * [MockUnitDays](MockUnitDays)
     * [MockUnitDouble](MockUnitDouble)
+    * [MockUnitFloat](MockUnitFloat)
     * [MockUnitInt](MockUnitInt)
     * [MockUnitLocalDate](MockUnitLocalDate)
     * [MockUnitLong](MockUnitLong)
