@@ -38,7 +38,7 @@ String[] names = m.names()
 
 Example for generating a matrix of integers with 5 rows and 5 cols:
 
-```
+```java
 int[][] a = m.ints()
              .arrayPrimitive(5)
              .array(int[].class, 10)
