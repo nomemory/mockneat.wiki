@@ -1269,6 +1269,24 @@ Example to generate a `String` that only contains letters (no numbers or special
 ```java
 String onlyLetters = mock.strings().size(5).type(LETTERS).val();
 // Possible Output: "P7S9ojfEyJ47ohy"
+
+```
+
+### `urls()`
+
+This method can be used to generate random URLs.
+
+```java
+        MockNeat m = MockNeat.threadLocal();
+
+        m.urls()
+         .scheme(HTTP) // all the URLS have a HTTP scheme
+         //.auth() -- can include auth information in the URL
+         .domain(POPULAR) // only popular domain names can be used 
+         .host(ADVERB_VERB) 
+         .ports(80, 8080, 8090) // only the following ports can be used
+         .list(10) 
+         .consume(System.out::println);
 ```
 
 ### `usStates()`
