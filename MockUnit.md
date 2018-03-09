@@ -36,6 +36,14 @@ String[] names = m.names()
                     .val();
 ```
 
+Example for generating a matrix of integers with 5 rows and 5 cols:
+
+```
+int[][] a = m.ints()
+             .arrayPrimitive(5)
+             .array(int[].class, 10)
+             .val();
+```
 
 ### `collection()`
 
