@@ -1277,16 +1277,21 @@ String onlyLetters = mock.strings().size(5).type(LETTERS).val();
 This method can be used to generate random URLs.
 
 ```java
-        MockNeat m = MockNeat.threadLocal();
+MockNeat m = MockNeat.threadLocal();
 
-        m.urls()
-         .scheme(HTTP) // all the URLS have a HTTP scheme
-         //.auth() -- can include auth information in the URL
-         .domain(POPULAR) // only popular domain names can be used 
-         .host(ADVERB_VERB) 
-         .ports(80, 8080, 8090) // only the following ports can be used
-         .list(10) 
-         .consume(System.out::println);
+m.urls()
+  .scheme(HTTP) // all the URLS have a HTTP scheme
+//.auth() -- can include auth information in the URL
+  .domain(POPULAR) // only popular domain names can be used 
+  .host(ADVERB_VERB) 
+  .ports(80, 8080, 8090) // only the following ports can be used
+  .list(10) 
+  .consume(System.out::println);
+```
+
+Possible output for the above example:
+```
+[http://www.tenthlyassays.net:8090, http://www.aflamecurr.io:8080, http://www.thirdlygirth.org:8080, http://www.foreprobates.net:8090, http://www.pokilyrile.org:80, http://www.cheerfullyapprizings.net:8090, http://www.whistlinglyunsettles.info:80, http://www.gratistrichinized.io:8080, http://www.sternwardssnuffle.gov:8090, http://www.yesterdaynix.edu:8090]
 ```
 
 ### `usStates()`
