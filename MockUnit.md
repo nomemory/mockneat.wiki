@@ -45,6 +45,12 @@ int[][] a = m.ints()
              .val();
 ```
 
+Example for generating an array of 10 integers using a `Supplier<T[]` instead of using reflection:
+
+```java
+Integer[] ints = m.ints().array(() -> new Integer[10]).val();
+```
+
 ### `collection()`
 
 This method is used to generate a `MockUnit<Collection<T>>` from a `MockUnit<T>`.
@@ -75,6 +81,8 @@ m.urls().list(100).consume(System.out::println);
 ```
 
 There is another option of using the `consume()` method more than once on the same input:
+
+Example for (out)printing an "index - name" association 10 times:
 
 ```java
 m.names().first().consume(10, (idx, name) -> {
