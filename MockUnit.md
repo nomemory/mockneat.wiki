@@ -55,7 +55,7 @@ Integer[] ints = m.ints().array(() -> new Integer[10]).val();
 
 This method is used to generate a `MockUnit<Collection<T>>` from a `MockUnit<T>`.
 
-The collection needs to have a public NO_ARGS constructor.
+If reflection is used as the collection needs to have a public NO_ARGS constructor.
 
 Example for generating a `Vector<Boolean>` with size 100, where each `Boolean` value has a 35.5% probability of being true:
 
@@ -64,6 +64,19 @@ Collection<Boolean> vector = mock.bools()
                                  .probability(35.50)
                                  .collection(Vector.class, 100)
                                  .val();
+```
+
+Example for generating a `Collection<Boolean>` (the implementation will be a `Stack<Boolean>`) with 10 `Boolean` values:
+
+```java
+Collection<Boolean> c = m.bools().collection(() -> new Stack<>(), 10).val();
+```
+
+Example for generating a `Collection<String>` with a variable length in the range: [0, 10).
+
+```java
+MockUnitInt sizeGenerator = m.ints().range(0, 10);
+Collection<String> cStr = m.strings().collection(() -> new ArrayList<>(), sizeGenerator).val();
 ```
 
 ### `consume()`
@@ -120,12 +133,25 @@ List<String> countries = m.countries().names().list(100).val();
 
 It is also possible to specify a different `List<T>` implementation. For example, in the previous example we can use a `LinkedList<String>` instead of the default `ArrayList<String>`:
 
+*NOTE*: The `list()` method only accepts `List` implementations that have a public NO_ARGS constructor.
+
 ```java
 List<String> countries = m.countries().names().list(LinkedList.class, 100).val();
 // Possible Output: [Guam, Lao People's Democratic Republic, French Polynesia, Algeria, Somalia, Iraq, ...]
 ```
 
-*NOTE*: The `list()` method only accepts `List` implementations that have a public NO_ARGS constructor.
+There is a another method to collect the results in a list without using reflection. In this case the developer will need to define a `Supplier<List<T>>` method and pass it to the list function:
+
+```java
+List<String> emails = m.emails().list(() -> new ArrayList<>(), 10).val();
+```
+
+Instead of having a fixed-length we can define a "lengthGenerator" that can generate variable lengths, that can be passed to the `list()` method:
+
+```java
+MockUnitInt lengthGenerator = m.ints().range(1, 100);
+List<String> creditCards = m.creditCards().list(() -> new LinkedList<>(), lengthGenerator).val();
+```
 
 ### `map()`
 
