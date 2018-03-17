@@ -74,6 +74,29 @@ m.urls().list(100).consume(System.out::println);
 // [http://www.frenziedchi.io, http://www.eyelinersbarry.gov, ..., http://www.sphygmicmillard.com]
 ```
 
+There is another option of using the `consume()` method more than once on the same input:
+
+```java
+m.names().first().consume(10, (idx, name) -> {
+    System.out.printf("%d - %s\n", idx, name);
+});
+```
+
+Possible Output:
+
+```
+0 - Erica
+1 - Frank
+2 - Ardell
+3 - Sofia
+4 - Daryl
+5 - Precious
+6 - Pinkie
+7 - Criselda
+8 - Mercy
+9 - Bettie
+```
+
 ### `list()`
 
 This method is used to create a `MockUnit<List<T>>` from a previous `MockUnit<T>`.
