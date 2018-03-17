@@ -207,7 +207,7 @@ System.out.println(namesMap);
 
 // Possible Output:
 // {0=Afton Ragel, 1=Ofelia Labarba, 2=Brian Pezzuti, 3=Hector Starbuck, 4=Kiera Plew, 5=Meta Walling, 6=Trula Steakley, 7=Geoffrey Engelmeyer, 8=Robert Bodnar, 9=Reda Mizzelle}
-`` 
+```
 
 ### `mapToDouble()` 
 
