@@ -133,12 +133,12 @@ List<String> countries = m.countries().names().list(100).val();
 
 It is also possible to specify a different `List<T>` implementation. For example, in the previous example we can use a `LinkedList<String>` instead of the default `ArrayList<String>`:
 
-*NOTE*: The `list()` method only accepts `List` implementations that have a public NO_ARGS constructor.
-
 ```java
 List<String> countries = m.countries().names().list(LinkedList.class, 100).val();
 // Possible Output: [Guam, Lao People's Democratic Republic, French Polynesia, Algeria, Somalia, Iraq, ...]
 ```
+
+Important: For all the methods that accept a `Class<List<T>>` as an input parameter, the `List<T>` implementation needs to have implemented a No-Args constructor.
 
 There is a another method to collect the results in a list without using reflection. In this case the developer will need to define a `Supplier<List<T>>` method and pass it to the list function:
 
@@ -193,6 +193,21 @@ Iterable<Double> iterable = unmodifiableList(asList(0.1, 0.2, 0.3, 0.4, 0.5));
 Map<Double, Boolean> map = mock.bools().mapKeys(LinkedHashMap.class, iterable).val();
 // Possible Output: {0.1=true, 0.2=true, 0.3=false, 0.4=false, 0.5=true}
 ``` 
+
+In order to avoid the instantiation of the `Map<T, R>` using reflection, a `Supplier<Map<T,R>>` method can be passed to the `mapKeys()` method.
+
+Example for generating a `Map<Integer, String>` where keys are numbers in a sequence in the values are names:
+
+```java
+MockUnitInt keysGenerator = m.intSeq();
+Map<Integer, String> namesMap = m.names()
+                                 .mapKeys(() -> new LinkedHashMap<>(), keysGenerator.list(10).val())
+                                 .val();
+System.out.println(namesMap);
+
+// Possible Output:
+// {0=Afton Ragel, 1=Ofelia Labarba, 2=Brian Pezzuti, 3=Hector Starbuck, 4=Kiera Plew, 5=Meta Walling, 6=Trula Steakley, 7=Geoffrey Engelmeyer, 8=Robert Bodnar, 9=Reda Mizzelle}
+`` 
 
 ### `mapToDouble()` 
 
