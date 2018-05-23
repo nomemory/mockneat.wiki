@@ -24,6 +24,7 @@ The most important methods that can be accessed on the `MockNeat` object are:
 | [`emails()`](#emails) | `Emails` | The `Emails` class implements `MockUnitString`. It is used to generate emails. |
 | [`factory()`](#factory) | `Factory` | The `Factory` class implements `MockUnit<T>`. It is used to generate mock instances using static factory methods. |
 | [`files()`](#files) | `Files` | The `Files` class implements `MockUnitString`. It is used to read random lines from "external" files that are loaded in memory. |
+| [`filler()`](#filler) | `Filler` | The `Filler` class implements `MockUnit<T>`. It is used to generate mock instances using `Supplier<T>` instead of reflection. |
 | [`floats()`](#floats) | `Floats` | The `Floats` class implements `MockUnit<Float>`. It is used to generate float numbers. |
 | [`fmt()`](#fmt) | `Formatter` | The `Formatter` class implements `MockUnitString`. It is used to generate formatted Strings. |
 | [`from()`](#from) | `MockUnit<T>` | This method is used to return random values from a `List<T>`, `T[]` and `Class<T extends Enum<?>>`. |
@@ -503,6 +504,21 @@ text4
 ```java
 String line = mock.files().from("/Users/andreinicolinciobanu/Desktop/test.txt").val();
 // Possible Output: text2
+```
+
+### `filler()`
+
+The `Filler` class implements `MockUnit<T>`. It is used to generate mock instances using `Supplier<T>` instead of reflection.
+
+```java
+List<User> users = m.filler(() -> new User())
+                    .setter(User::setUserName,m.users())
+                    .setter(User::setFirstName, m.names().first())
+                    .setter(User::setLastName, m.names().last())
+                    .setter(User::setCreated, m.localDates().thisYear().toUtilDate())
+                    .setter(User::setModified, m.localDates().thisMonth().toUtilDate())
+                    .list(() -> new ArrayList<>(), 10) // Collecting all the results ina  List of 10 elements.
+                    .val();
 ```
 
 ### `floats()`
