@@ -6,7 +6,7 @@ Create a CVS file with arbitrary data that has the following structure:
 
 The file should contain 1000 lines.
 
-## Solution
+## Solution (OLD) 
 
 We will use:
 - [`longSeq()`](MockNeat#longseq) for generating line ids;
@@ -76,3 +76,19 @@ The result:
 ```
 
 Note: You can additionaly use the [`escapeCsv()`](MockUnitString#escapeCsv) method from the [`MockUnitString`](MockUnitString) functional interface to be 100% sure your strings are correctly escaped for the CSV format.
+
+## Solution (NEW)
+
+In the version `0.1.9` a new method was introduced: [`csvs()`](https://github.com/nomemory/mockneat/wiki/MockNeat#csvs)
+
+The above example can be re-written like this:
+
+```java
+M.csvs().column(M.intSeq())
+        .column(M.names().first())
+        .column(M.names().last())
+        .column(M.emails())
+        .column(M.money().locale(Locale.GERMANY).range(1000, 5000))
+        .separator(",")
+        .write("test.csv", 1000);
+```
