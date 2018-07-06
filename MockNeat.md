@@ -15,7 +15,8 @@ The most important methods that can be accessed on the `MockNeat` object are:
 | [`countries()`](#countries) | `Countries` | The `Countries` class implements `MockUnitString`. It is used to generate country names or their corresponding ISO2 code. |
 | [`creditCards()`](#creditcards) | `CreditCards` | The `CreditCards` class implements `MockUnitString`. It is used to generate valid Credit Card Numbers (numbers that pass the [Luhn Check](https://en.wikipedia.org/wiki/Luhn_algorithm)). Using [`creditCards().names()`](#creditcardsnames) it is possible to generate Credit Card names as Strings. |
 | [`currencies()`](#currencies) | `Currencies` | This is a helper class that groups different methods related to currencies: [`currencies().name()`](#currenciesname), [`currencies().symbol()`](#currenciessymbol), [`currencies().code()`](#currenciescode), [`currencies().forexPair()`](#currenciesforexpair) |
-| [`cvvs()`](#cvvs) | `CVVS` | The `CVVS` class implements `MockUnitString`. It is used to generate CVV codes for Credit Cards (3 or 4 digit numbers). |
+| [`csvs()`](#csvs) | `CSVs` | The `CSVs` class implements `MockUnitString`. It is used to generate CSV files (or text) from other `MockUnit<T>`. |
+| [`cvvs()`](#cvvs) | `CVVs` | The `CVVs` class implements `MockUnitString`. It is used to generate CVV codes for Credit Cards (3 or 4 digit numbers). |
 | [`days()`](#days) | `Days` | This `Days` class implements `MockUnitDays`. It is used to generate days of the week.|
 | [`dicts()`](#dicts) | `Dicts` | The `Dicts` class is used as a an utility class that facilitates generating random lines from the internal library dictionaries. The internal dictionaries are collections of data grouped into files. The enum `DictType` maps all those files. |
 | [`departments()`](#departments) | `Departments` | The `Departments` class implements `MockUnitString`. It is used to generate arbitrary department names from company. |
@@ -264,6 +265,74 @@ Example:
 
 ```java
 String forexPair = mock.currencies().forexPair().val();
+```
+
+### `csvs()`
+
+The method is used to generate [csv](https://en.wikipedia.org/wiki/Comma-separated_values) files from other `MockUnit<T>`s.
+
+Example for generating a simple "csv" line:
+
+```java
+MockNeat M = ...
+String csvLine = M.csvs().column(M.intSeq())
+                                 .column(M.names().first())
+                                 .column(M.names().last())
+                                 .column(M.emails())
+                                 .column(M.money().locale(Locale.GERMANY).range(1000, 5000))
+                                 .separator("|")
+                                 .val();
+// Possible Output:
+// 0|Dortha|Cayouette|passedbartucca@hotmail.com|"4.215,92 €"
+```
+
+Example for generating multiple .csv lines and store them in a String:
+
+```java
+String csvLine = M.csvs().column(M.intSeq())
+                         .column(M.names().first())
+                         .column(M.names().last())
+                         .column(M.emails())
+                         .column(M.money().locale(Locale.GERMANY).range(1000, 5000))
+                         .separator("|")
+                         .accumulate(20, "\n")
+                         .val();
+
+System.out.println(csvLine);
+
+//Possible Output:
+0|Hal|Gannett|grouserefugio@live.com|"2.907,94 €"
+1|Ricardo|Kirsch|thankfuldolan@gmail.com|"3.123,97 €"
+2|Nolan|Inglis|webbedjustina@yahoo.co.uk|"3.418,80 €"
+3|Sonny|Pareja|wrothjuliana@hotmail.com|"1.041,76 €"
+4|Roscoe|Matuszak|snubkeisha@mail.com|"1.645,30 €"
+5|Gaston|Hammill|fraughtbruno@hotmail.com|"3.645,93 €"
+6|Deshawn|Majercin|fireproofmacqueen@hotmail.com|"4.944,91 €"
+7|Jamel|Brodnax|chastekauder@comcast.net|"4.914,91 €"
+8|Elliott|Peron|chirkemerita@email.com|"4.604,48 €"
+9|Lance|Latina|voguemoths@mac.com|"2.662,07 €"
+10|Travis|Rusert|rushdemetrice@att.net|"3.387,07 €"
+11|Norris|Amadio|squintfelicia@email.com|"3.889,18 €"
+12|Elisha|Brawley|nextwilber@mail.com|"2.522,31 €"
+13|Barton|Bosko|pouchedfrederick@mac.com|"2.433,39 €"
+14|Herschel|Dotstry|slumsade@yahoo.co.uk|"4.930,66 €"
+15|Ashley|Dorenfeld|sorecarlo@comcast.net|"2.734,22 €"
+16|Eric|Cheli|kraalchristi@me.com|"3.498,07 €"
+17|Norberto|Arechiga|milledstupes@comcast.net|"3.908,81 €"
+18|Marco|Berenguer|seenausiello@verizon.net|"3.280,29 €"
+19|Douglas|Kerley|boullemerilyn@mail.com|"2.609,39 €"
+```
+
+Example for writing a .csv file on the disk:
+
+```java
+M.csvs().column(M.intSeq())
+        .column(M.names().first())
+        .column(M.names().last())
+        .column(M.emails())
+        .column(M.money().locale(Locale.GERMANY).range(1000, 5000))
+        .separator("|")
+        .write("test.csv", 100);
 ```
 
 ### `cvvs()`
