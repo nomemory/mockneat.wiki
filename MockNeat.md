@@ -54,7 +54,7 @@ The most important methods that can be accessed on the `MockNeat` object are:
 | [`reflect()`](#reflect) | `Reflect` | The `Reflect` class implements `MockUnit<T>`. It is used to generate mock objects through reflection. |
 | [`regex()`](#regex) | `Regex` | The `Regex` class implements `MockUnitString`. It is used to generate a random string that matches a given regex. |
 | [`seq()`](#seq) | `Seq<T>` | The `Seq<T>` class implements `MockUnit<T>`. It is used to cycle through an existing pre-defined dictionary or an `Iterable<T>`. |
-| [`sqlInserts()`](#sqlInserts) | `SQLInserts` | The `SQLInserts` class implements `MockUnit<SQLInsert>`. It used to generate arbitrary SQL Inserts. |
+| [`sqlInserts()`](#sqlinserts) | `SQLInserts` | The `SQLInserts` class implements `MockUnit<SQLInsert>`. It used to generate arbitrary SQL Inserts. |
 | [`shufflers()`](#shufflers) | `Shufflers` | This `Shufflers` is a class that contains useful methods to create new arrays and lists that are shuffled version of a "source" one |
 | [`sscs()`](#sscs) | `SSCs` | The `SSCs` class implements `MockUnitString`. It is used to generate US Social Security Numbers. |
 | [`strings()`](#strings) | `Strings` | The `Strings` class implements `MockUnitString`. It is used to generate random strings. |
