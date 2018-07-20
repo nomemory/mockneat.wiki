@@ -1284,7 +1284,7 @@ Iterating through the list. When we reach the "end" a default value "X".
 mock.seq(list).after("X").list(100).consume(System.out::println);
 // Prints ["a", "b", "c", "d", "X", "X"...."X"]
 ```
-### `sqlInserts`
+### `sqlInserts()`
 
 This method is used to generate individual (or group of SQL Inserts). 
 
