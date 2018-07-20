@@ -54,6 +54,7 @@ The most important methods that can be accessed on the `MockNeat` object are:
 | [`reflect()`](#reflect) | `Reflect` | The `Reflect` class implements `MockUnit<T>`. It is used to generate mock objects through reflection. |
 | [`regex()`](#regex) | `Regex` | The `Regex` class implements `MockUnitString`. It is used to generate a random string that matches a given regex. |
 | [`seq()`](#seq) | `Seq<T>` | The `Seq<T>` class implements `MockUnit<T>`. It is used to cycle through an existing pre-defined dictionary or an `Iterable<T>`. |
+| [`sqlInserts()`](#sqlInserts) | `SQLInserts` | The `SQLInserts` class implements `MockUnit<SQLInsert>`. It used to generate arbitrary SQL Inserts. |
 | [`shufflers()`](#shufflers) | `Shufflers` | This `Shufflers` is a class that contains useful methods to create new arrays and lists that are shuffled version of a "source" one |
 | [`sscs()`](#sscs) | `SSCs` | The `SSCs` class implements `MockUnitString`. It is used to generate US Social Security Numbers. |
 | [`strings()`](#strings) | `Strings` | The `Strings` class implements `MockUnitString`. It is used to generate random strings. |
@@ -1282,6 +1283,66 @@ Iterating through the list. When we reach the "end" a default value "X".
 ```java
 mock.seq(list).after("X").list(100).consume(System.out::println);
 // Prints ["a", "b", "c", "d", "X", "X"...."X"]
+```
+### `sqlInserts()`
+
+This method is used to generate individual (or group of SQL Inserts). 
+
+For example:
+
+```java
+MockNeat m = MockNeat.threadLocal();
+
+SQLInsert oneInsert = m.sqlInserts()
+                          .tableName("emp")
+                          .column("id", m.intSeq().increment(10))
+                          .column("first_name", m.names().first(), TEXT_BACKSLASH)
+                          .column("last_name", m.names().last(), TEXT_BACKSLASH)
+                          .column("username", m.users(), TEXT_BACKSLASH)
+                          .column("email", m.emails(), TEXT_BACKSLASH)
+                          .column("description", m.markovs().size(32).type(LOREM_IPSUM), TEXT_BACKSLASH)
+                          .column("created", m.localDates().thisYear().display(BASIC_ISO_DATE), TEXT_BACKSLASH)
+                          .val();
+
+System.out.println(oneInsert);
+// Possible Output:
+// INSERT INTO emp (id, first_name, last_name, username, email, description, created) VALUES (0, 'Mohammad', 'Hibbets', 'lushtraci', 'villousslags@gmx.com', 'Ante ipsum primis in faucibus. E', '20180724');
+```
+
+The `TEXT_BACKSLASH` parameter is used to denote the fact the column is a text column, and the text is escaped.
+
+For convenience, we can generate multiple SQL inserts, that can be stored in a `SQLTable` object.
+
+```java
+MockNeat m = MockNeat.threadLocal();
+
+int empTableRows = 100;
+SQLTable empTable = m.sqlInserts()
+                          .tableName("emp")
+                          .column("id", m.intSeq().increment(10))
+                          .column("first_name", m.names().first(), TEXT_BACKSLASH)
+                          .column("last_name", m.names().last(), TEXT_BACKSLASH)
+                          .column("username", m.users(), TEXT_BACKSLASH)
+                          .column("email", m.emails(), TEXT_BACKSLASH)
+                          .column("description", m.markovs().size(32).type(LOREM_IPSUM), TEXT_BACKSLASH)
+                          .column("created", m.localDates().thisYear().display(BASIC_ISO_DATE), TEXT_BACKSLASH)
+                          .table(empTableRows) // Generate a table instead of a single Insert
+                          .val();
+
+// After the table is generated we can modify the data in it
+
+empTable.updateAll((i, insert) -> {
+            // Update all the descriptions with 'N/A'
+            insert.setValue("description", "N/A");
+});
+
+System.out.println(empTable);
+
+// Select only the inserts from the table where the first_name starts with and print them
+
+empTable
+        .selectWhere((sqlInsert -> sqlInsert.getValue("first_name").startsWith("A")))
+        .forEach(System.out::println);
 ```
 
 ### `shufflers()` 
