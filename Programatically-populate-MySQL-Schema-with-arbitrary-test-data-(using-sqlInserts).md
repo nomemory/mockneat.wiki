@@ -1,4 +1,4 @@
-```
+```java
 package net.andreinc.mockneat.unit.text;
 
 import net.andreinc.mockneat.MockNeat;
