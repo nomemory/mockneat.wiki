@@ -29,5 +29,6 @@
 **Real World Examples:**
 * [Creating CSV files with arbitrary data](Creating-CSV-files-with-arbitrary-data)
 * [Populating MySQL Schema with arbitrary test data](Programatically-populate-MySQL-Schema-with-arbitrary-test-data)
+* [Populating MySQL Schema with arbitrary test data 2](https://github.com/nomemory/mockneat/wiki/Programatically-populate-MySQL-Schema-with-arbitrary-test-data-(using-sqlInserts))
 * [Generating arbitrary JSON responses](CreateJsonObject)
 * [Using MockNeat for writing JUnit parametrised tests](https://github.com/nomemory/mockneat/wiki/Using-MockNeat-for-writing-JUnit-parametrized-tests)
