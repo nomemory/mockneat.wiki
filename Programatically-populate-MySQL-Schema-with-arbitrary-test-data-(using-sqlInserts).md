@@ -1,3 +1,6 @@
+Populating MySQL HR schema defined [here](https://github.com/nomemory/hr-schema-mysql).
+
+
 ```java
 package net.andreinc.mockneat.unit.text;
 
