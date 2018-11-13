@@ -1,6 +1,6 @@
 `MockUnit<T>` is a [Functional Interface](https://docs.oracle.com/javase/8/docs/api/java/util/function/package-summary.html) that contains only one abstract method: `Supplier<T> supplier()`. The `supplier()` method is the one that generates the data. 
 
-**Example** Creating a `MockUnit<Boolean>` that will always return true:
+**Example**: Creating a `MockUnit<Boolean>` that will always return true:
 
 ```java
 MockUnit<Boolean> alwaysTrue = () -> () -> true;
