@@ -26,3 +26,12 @@ MockNeat mock = MockNeat.old();
 Long seed = 123l;
 MockNeat mock = new MockNeat(RandomType.SECURE, seed);
 ```
+
+`RandomType.SECURE` is the only type that supports seed. If you try to create a `MockNeat` object of other type (eg.: `RandomType.THREAD_LOCAL`) an exception will be thrown:
+
+```java
+Exception in thread "main" java.lang.UnsupportedOperationException
+	at java.base/java.util.concurrent.ThreadLocalRandom.setSeed(ThreadLocalRandom.java:191)
+	at net.andreinc.mockneat.MockNeat.<init>(MockNeat.java:151)
+	at net.andreinc.mockneat.examples.Secure.main(Secure.java:8)
+```
