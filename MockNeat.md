@@ -84,6 +84,16 @@ boolean almostAlwaysTrue = m.bools().probability(99.99).val();
 
 This method helps us generate `Character` values.
 
+Example for generating alpha numeric characters:
+```java
+char an = m.chars().alphaNumeric().val();
+```
+
+Example for generating a digit (eg: '1', '2', ... , '0'):
+```java
+Character digit = mock.chars().digits().val();
+```
+
 Example for generating a lower letter (eg: 'a', 'b', ..., 'z'):
 ```java
 Character lowerLetter = mock.chars().lowerLetters().val();
@@ -94,14 +104,15 @@ Example for generating an upper letter (eg.: 'A', 'B', ... , 'Z'):
 Character upperLetter = mock.chars().upperLetters().val();
 ```
 
-Example for generating a digit (eg: '1', '2', ... , '0'):
-```java
-Character digit = mock.chars().digits().val();
-```
-
 Example for generating a hex value:
 ```java
 Character hex = mock.chars().hex().val();
+```
+
+Example for generating a character from an "alphabet" of characters:
+```java
+char aOrBorC = m.chars().from("abc").val();
+char xOrYorZ = m.chars().from("xyz").val();
 ```
 
 ### `cities()`
