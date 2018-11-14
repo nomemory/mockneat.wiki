@@ -111,7 +111,7 @@ Character hex = mock.chars().hex().val();
 
 Example for generating a character from an "alphabet" of characters:
 ```java
-char aOrBorC = m.chars().from("abc").val();
+char aOrBorC = m.chars().from(new char[]{'a', 'b', 'c'}).val();
 char xOrYorZ = m.chars().from("xyz").val();
 ```
 
