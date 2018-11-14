@@ -131,7 +131,7 @@ System.out.println(worldCapital);
 
 ### `constructor()`
 
-This method is used to generate / mock objects by calling the constructor of the target class.
+This method is used to generate / mock objects by calling the constructor of the target class (using reflection). The params supplied to the constructor can be `MockUnit` objects or constants.
 
 The method signature is: `<T> Constructor<T> constructor(Class<T> cls)`.
 
@@ -159,7 +159,7 @@ Test t2 = mock.constructor(Test.class)
               .params(
                  mock.strings().size(10),
                  mock.ints().range(0, 10),
-                 mock.bools()
+                 true // constant here
               )
               .val();
 // Possible Output: Test{x='g4bk67PxlT', y=185, z=false}
@@ -176,7 +176,7 @@ String countryName = m.countries().names().val();
 // Possible Output: Lithuania
 ```
 
-Example for generating a country ispo2() code.
+Example for generating a country iso2() code.
 ```java
 String iso2 = m.countries().iso2().val()
 // Possible Output: MR
@@ -200,8 +200,7 @@ Example for generating a 16 digits VISA:
 String visa16 = m.creditCards().type(VISA_16).val();
 ```
 
-Example for generating an arbitrary credit card that can be `VISA_16` or `MASTERCARD`. 
-
+Example for generating an arbitrary credit card that can be either `VISA_16` or `MASTERCARD`. 
 ```
 String visaOrMastercard = m.creditCards()
                            .types(VISA_16, MASTERCARD)
@@ -403,6 +402,12 @@ Example for generating a country name directly from the dictionary:
 
 ```java
 String countryName = mock.dicts().type(COUNTRY_NAME).val()
+```
+
+Obtaining all the data from the dictionaries in a (immutable) list can be done through the `data()` method:
+
+```java
+List<String> cIso2 = MockNeat.threadLocal().dicts().data(DictType.COUNTRY_ISO_CODE_2);
 ```
 
 ### `days()`
