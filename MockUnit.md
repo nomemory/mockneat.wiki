@@ -7,6 +7,7 @@ The methods of the interface are:
 | [`array()`](#array) | `MockUnit<T[]>` | This method is used to return an array of arbitrary values of type `T`.|
 | [`collection()`](#collection) | `MockUnit<Collection<T>>` | This method is used to return an arbitrary `Collection<T>`.|
 | [`consume()`](#consume) | `void` | This method is used to consume the results of a MockUnit<T>. |
+| [`get()`](#val) | `T` | This method is used to obtain an individual value `T` from a `MockUnit<T>`. It is an alias for the [`val()`](#val) method.|
 | [`list()`](#list) | `MockUnit<List<T>>` | This method is used to generate a `MockUnit<List<T>>`. |
 | [`map()`](#map) | `MockUnit<R>` | This method is used to translate a `MockUnit<T>` into a `MockUnit<R>`.|
 | [`mapKeys()`](#mapkeys) | `MockUnit<T, R>` | This method is used to generate a `MockUnit<Map<T, R>>` from a `MockUnit<T>`.|
