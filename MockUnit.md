@@ -119,6 +119,23 @@ Possible Output:
 9 - Bettie
 ```
 
+### `get()`
+
+This method is used to return a single `<T>` value from the `MockUnit<T>`.
+
+Example for generating a single boolean value that has a 35.5% probability of being true:
+
+```java
+MockUnit<Boolean> boolUnit = mock.bools().probability(35.50);
+Boolean val = boolUnit.get();
+```
+
+We can write all of the above simpler without keeping the reference:
+
+```java
+Boolean val = mock.bools().probability(35.50).get();
+```
+
 ### `list()`
 
 This method is used to create a `MockUnit<List<T>>` from a previous `MockUnit<T>`.
