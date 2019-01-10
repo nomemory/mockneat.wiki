@@ -1,3 +1,9 @@
+**Important Note:** The library the documentation has moved to [www.mockneat.com](www.mockneat.com). The information found on this wiki is quite outdated. Please check the new site.
+
+
+***
+
+
 MockNeat is a **Java 8+** library that facilitates the generation of arbitrary test data for your application(s). 
 
 **[Installing The library](Installing):**
