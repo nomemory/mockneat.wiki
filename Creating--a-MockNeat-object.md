@@ -1,3 +1,7 @@
+**Important Note:** The library the documentation has moved to [www.mockneat.com](www.mockneat.com). The information found on this wiki is quite outdated. Please check the new site.
+
+***
+
 `MockNeat` is the main class of the library and the source of *all evil*.
 
 To obtain a `MockNeat` instance:
