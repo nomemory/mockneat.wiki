@@ -1,3 +1,7 @@
+**Important Note:** The library the documentation has moved to [www.mockneat.com](www.mockneat.com). The information found on this wiki is quite outdated. Please check the new site.
+
+***
+
 The following example covers the generation of random JSON in a given format. This might prove useful if you are planning to mock a REST API.
 
 By default MockNeat doesn't support `json` transformation at MockUnit interface level. The solution is to work with one of the existing libraries. 
